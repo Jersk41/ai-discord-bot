@@ -27,14 +27,14 @@ const ttsQueueMap: Map<string, TTSQueueItem[]> = new Map();
 interface TTSQueueItem {
   path: string;
   connection: VoiceConnection;
-  interaction: ChatInputCommandInteraction | any;
+  interaction: ChatInputCommandInteraction;
   text: string;
 }
 
 const playNextInQueue = (guildId: string) => {
   const queue = ttsQueueMap.get(guildId);
   if (!queue || queue.length === 0) return;
-  const { path, connection, interaction, text } = queue[0];
+  const { path, connection, text } = queue[0];
   const player = createAudioPlayer();
 
   const resource = createAudioResource(path);

@@ -13,9 +13,9 @@
     "test:watch": "jest --watch"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "author": "Japar Sidik",
+  "license": "MIT",
+  "description": "Bot Discord dengan perintah chat berbasis model Hugging Face, TTS suara, dan filter kata kasar",
   "dependencies": {
     "@discordjs/voice": "^0.18.0",
     "@huggingface/inference": "^3.1.5",
@@ -41,5 +41,9 @@
     "ts-node": "^10.9.2",
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.24.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jersk41/ai-discord-bot.git"
   }
 }
