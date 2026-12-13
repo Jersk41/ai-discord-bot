@@ -82,7 +82,7 @@ Ditemukan saat menulis dokumentasi ini; belum diperbaiki karena di luar lingkup 
 
 - `/chat` membaca `options.question`, padahal opsinya bernama `message` (`src/commands/chat.ts`), sehingga isi pertanyaan tidak terkirim ke model.
 - `/join` memanggil `interaction.reply` setelah `deferReply` pada beberapa jalur galat (`src/commands/voice.ts`).
-- `/tts` dan `/join` memakai satu variabel `connection` global di modul `voice.ts`.
+- `/join` dan `/leave` memakai satu variabel `connection` tingkat modul di `voice.ts`, sehingga tidak aman untuk banyak server sekaligus.
 - `package.json` mengisi `main` dengan `index.js`, padahal hasil build ada di `dist/src/index.js`.
 
 ## Struktur
