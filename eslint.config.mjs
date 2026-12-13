@@ -5,6 +5,7 @@ import json from "eslint-plugin-json";
 
 /** @type {import('eslint').Linter.Config[]} */
 export default [
+  {ignores: ["dist/", "coverage/"]},
   {files: ["**/*.{js,mjs,cjs,ts}"]},
   {files: ["**/*.js"], languageOptions: {sourceType: "commonjs"}},
   {files: ["**/*.json"], ...json.configs['recommended']},
