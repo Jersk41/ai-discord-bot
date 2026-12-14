@@ -76,15 +76,6 @@ npm run build
 - `tests/filter.test.ts`: tes unit filter kata dan penggantian slang; berjalan offline.
 - `tests/tts.test.ts`: memanggil endpoint Google Translate sungguhan untuk membuat audio, sehingga butuh akses internet dan bisa gagal bila endpoint membatasi permintaan.
 
-## Masalah yang diketahui
-
-Ditemukan saat menulis dokumentasi ini; belum diperbaiki karena di luar lingkup perapian:
-
-- `/chat` membaca `options.question`, padahal opsinya bernama `message` (`src/commands/chat.ts`), sehingga isi pertanyaan tidak terkirim ke model.
-- `/join` memanggil `interaction.reply` setelah `deferReply` pada beberapa jalur galat (`src/commands/voice.ts`).
-- `/join` dan `/leave` memakai satu variabel `connection` tingkat modul di `voice.ts`, sehingga tidak aman untuk banyak server sekaligus.
-- `package.json` mengisi `main` dengan `index.js`, padahal hasil build ada di `dist/src/index.js`.
-
 ## Struktur
 
 ```
