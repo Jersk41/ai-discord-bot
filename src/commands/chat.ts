@@ -39,7 +39,7 @@ const chatCommand: SlashCommand = {
       if (element.name && element.value) options[element.name] = element.value;
     }
 
-    const question = options.question;
+    const question = options.message;
     const modelChoice = options.model || CHAT_MODELS.phi3;
     try{
       const response: ChatCompletionOutput = await hf.chatCompletion({

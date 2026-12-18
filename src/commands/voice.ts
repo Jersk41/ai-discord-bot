@@ -20,8 +20,6 @@ import { cleanText, filterWordResult, filterWords } from "../utils/filter";
 import { logger } from "../utils/logger";
 import type { ChatInputCommandInteraction } from "discord.js";
 
-let connection: VoiceConnection | undefined;
-
 const ttsQueueMap: Map<string, TTSQueueItem[]> = new Map();
 
 interface TTSQueueItem {
@@ -65,13 +63,13 @@ const joinVc: SlashCommand = {
 
     // Type guard to ensure we have a GuildMember
     if (!interaction.member || !(interaction.member instanceof GuildMember)) {
-      await interaction.reply("Error: Could not determine member status.");
+      await interaction.editReply("Error: Could not determine member status.");
       return;
     }
 
     const voiceChannel = interaction.member.voice.channel;
     if (!voiceChannel) {
-      await interaction.reply(
+      await interaction.editReply(
         "You need to be in a voice channel to use this command."
       );
       return;
@@ -79,7 +77,7 @@ const joinVc: SlashCommand = {
 
     // Type guard for guild
     if (!interaction.guild) {
-      await interaction.reply("This command can only be used in a guild.");
+      await interaction.editReply("This command can only be used in a guild.");
       return;
     }
 
@@ -87,10 +85,11 @@ const joinVc: SlashCommand = {
       `Joinvc command: ${interaction.user.tag} in ${interaction.guild.name} (${interaction.guild.id})`
     );
 
-    connection = await connectToChannel(voiceChannel);
+    const connection = await connectToChannel(voiceChannel);
     if (!connection) {
       logger.warn("Joinvc command failed: connection is undefined");
-      await interaction.reply("Connection undefined!");
+      await interaction.editReply("Connection undefined!");
+      return;
     }
     connection.on(VoiceConnectionStatus.Ready, () => {
       logger.info(`Joinvc command: Bot connection is ready on ${interaction.guild?.name}`);
@@ -119,7 +118,7 @@ const outVc: SlashCommand = {
       };
 
       const voiceChannel = member.voice.channel as VoiceChannel;
-      connection = getVoiceConnection(voiceChannel.guild.id);
+      const connection = getVoiceConnection(voiceChannel.guild.id);
       if (!connection || connection === undefined) {
         throw Error("Error: Connection undefined");
       } else {
